@@ -1,0 +1,118 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-base: #0A1422;
+  --bg-surface: #101D33;
+  --bg-surface-2: #16263F;
+  --accent-copper: #C8793C;
+  --accent-copper-light: #E0A368;
+  --accent-blueline: #5C8AC4;
+  --text-heading: #F3EFE6;
+  --text-body: #9FAEC4;
+  --text-muted: #5A6781;
+  --border-hairline: rgba(92, 138, 196, 0.18);
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-base);
+  color: var(--text-body);
+  font-family: 'Geist', 'Inter', 'Noto Sans Devanagari', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(200, 121, 60, 0.3);
+  color: var(--text-heading);
+}
+
+/* Focus ring — blueline, never browser default blue */
+*:focus-visible {
+  outline: 2px solid var(--accent-blueline);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Custom scrollbar (desktop) */
+@media (min-width: 1024px) {
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--bg-base);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(92, 138, 196, 0.2);
+    border-radius: 5px;
+    border: 2px solid var(--bg-base);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(92, 138, 196, 0.35);
+  }
+}
+
+/* Engineering grid background — faint blueprint grid */
+.engineering-grid {
+  background-image:
+    linear-gradient(rgba(92, 138, 196, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(92, 138, 196, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.engineering-grid-lg {
+  background-image:
+    linear-gradient(rgba(92, 138, 196, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(92, 138, 196, 0.04) 1px, transparent 1px);
+  background-size: 80px 80px;
+}
+
+/* Safe area utilities for notched phones */
+.pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Mono annotation label utility */
+.mono-label {
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+/* Prevent layout shift / horizontal scroll */
+section {
+  overflow-x: clip;
+}
+
+/* Smooth anchor scroll offset for sticky header */
+.scroll-anchor {
+  scroll-margin-top: 80px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
